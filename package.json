@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "description": "AutoApply AI: Remote Job Applicator & Resume Tailorer",
   "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"
-  },
-  "dependencies": {
-    "express": "^4.19.2"
   },
   "keywords": [],
   "author": "",

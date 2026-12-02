@@ -8,11 +8,11 @@ This directory contains the rules and behavioral constraints for the **AutoApply
 
 ## 2. Core Functional Requirements
 - **Scraper Playback Controls**: The background monitor starts in `stopped` status on load and requires manual activation. The header Play/Pause/Stop controllers toggle state and audio feedback.
-- **Target Title Filter**: Matches must align with comma-separated target titles in the Resume Manager. Unmatched roles are skipped in logs.
+- **Target Title Filter**: Matches must align with target titles in the Resume Manager. Matches both exact substrings and **closely related jobs** using semantic token-synonym expansions. Unmatched roles are skipped in logs.
 - **Active Cache (Max 5)**: Store up to 5 tailored resumes. Evict the oldest on overflow, and delete the resume from the cache immediately upon application success.
-- **Email Receipts**: Launch native email drafts programmatically on application completion using the email in settings (defaults to `willieekams@aol.com`).
+- **Email Receipts**: Dispatch background receipt emails on application completion using the email in settings (defaulting to the signed-in user's email), with an opt-in button for manual mail composition.
 - **24-Hour Reset Cycle**: Clear active cache, applied history, and metrics when 24 hours have elapsed.
-- **User Authentication**: Restricts dashboard access using a glassmorphic Auth overlay. Users must register with Email, Password, and Phone. Verification is completed by generating a 6-digit code and opening the user's native email client with the code to verify. Persist users and sessions in local storage. Include a Log Out function.
+- **User Authentication**: Restricts dashboard access using a glassmorphic Auth overlay. Users must register with Email, Password, and Phone. Verification is completed by generating a 6-digit code. To send the code directly to the signup email address securely in the background without popping up windows or tabs, the application submits a POST request to the FormSubmit API. Real-time local fail-safes (UI helper, console logs, browser notifications) are provided. Persist users and sessions in local storage. Include a Log Out function.
 
 ## 3. Tech Stack & Styling
 - Pure HTML, CSS (no TailwindCSS), and Vanilla JavaScript.

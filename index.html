@@ -31,7 +31,7 @@
         <div class="logo-circle">⚡</div>
         <div class="brand-text">
           <h1>AutoApply AI</h1>
-          <span class="subtext font-mono">Autonomous Remote Job Agent v1.0.0</span>
+          <span class="subtext font-mono">Autonomous Remote Job Agent v1.0.0 • Interactive Demo</span>
         </div>
       </div>
       
@@ -340,7 +340,7 @@
 
         <div class="form-group">
           <label class="form-label" for="settings-notification-email">Receipt Notification Email</label>
-          <input type="email" id="settings-notification-email" class="input-text font-mono" placeholder="willieekams@aol.com">
+          <input type="email" id="settings-notification-email" class="input-text font-mono" placeholder="you@example.com">
           <p class="form-hint">The target email address that will receive detailed summaries and tailored resumes for any job applications completed by the agent.</p>
         </div>
 
@@ -432,10 +432,11 @@
 
       <!-- Verification Pane -->
       <div id="pane-verify" class="auth-pane">
-        <p class="verify-desc" style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:1rem; line-height:1.4;">We have opened your email client to send a 6-digit verification code to <strong id="verify-target-email" style="color:var(--secondary);"></strong>. Please copy it into the input below.</p>
+        <p class="verify-desc" style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:1rem; line-height:1.4;">We have sent a 6-digit verification code to <strong id="verify-target-email" style="color:var(--secondary);"></strong> in the background. Please check your email inbox and copy the code below.</p>
         <div class="form-group">
           <label class="form-label" for="verify-code">Verification Code</label>
           <input type="text" id="verify-code" class="input-text font-mono" placeholder="123456" maxlength="6" style="text-align:center; font-size:1.5rem; letter-spacing:0.3rem;" required>
+          <div id="verify-code-helper" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.4rem; text-align: center;"></div>
         </div>
         <button id="btn-submit-verify" class="btn btn-primary w-full">Verify Code & Complete Sign Up</button>
         <p class="auth-switch"><a href="#" id="link-resend-code" style="color:var(--secondary);">Resend verification email</a></p>
