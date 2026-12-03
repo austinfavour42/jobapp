@@ -31,7 +31,7 @@
         <div class="logo-circle">⚡</div>
         <div class="brand-text">
           <h1>AutoApply AI</h1>
-          <span class="subtext font-mono">Autonomous Remote Job Agent v1.0.0 • Interactive Demo</span>
+          <span class="subtext font-mono">Autonomous Remote Job Agent v2.0 • Production Cloud</span>
         </div>
       </div>
       
@@ -265,7 +265,7 @@
                 <span>Download Tailored PDF</span>
               </button>
               <button id="btn-apply-now" class="btn btn-accent flex-1" disabled>
-                <span>🚀 Simulate Immediate Apply</span>
+                <span>🚀 Prepare Packet & Apply</span>
               </button>
             </div>
           </div>
@@ -312,9 +312,12 @@
                 <span class="sub-lbl">Custom Questions Answered:</span>
                 <span id="sub-val-questions" class="sub-val font-mono">0</span>
               </div>
-              <div class="sub-row" style="margin-top: 0.6rem;">
-                <button id="btn-compose-email" class="btn btn-secondary w-full" style="font-size: 0.75rem; padding: 0.4rem 0.8rem; background: var(--primary-glow); border-color: rgba(99, 102, 241, 0.3);">
-                  <span>📧 Compose Notification Email</span>
+              <div class="sub-row" style="margin-top: 0.6rem; display: flex; gap: 0.5rem;">
+                <a id="btn-open-portal" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:none; flex:1; text-align:center; text-decoration:none; font-size: 0.75rem; padding: 0.45rem 0.8rem;">
+                  <span>🌐 Open Official Job Portal</span>
+                </a>
+                <button id="btn-compose-email" class="btn btn-secondary" style="flex:1; font-size: 0.75rem; padding: 0.45rem 0.8rem; background: var(--primary-glow); border-color: rgba(99, 102, 241, 0.3);">
+                  <span>📧 Compose Email Locally</span>
                 </button>
               </div>
             </div>
@@ -332,10 +335,12 @@
         <button id="btn-close-settings" class="modal-close">&times;</button>
       </div>
       <div class="modal-body">
+        <div id="infra-status-badges" style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1rem; font-size:0.72rem;"></div>
+
         <div class="form-group">
-          <label class="form-label" for="settings-api-key">Gemini API Key</label>
-          <input type="password" id="settings-api-key" class="input-text font-mono" placeholder="AIzaSy...">
-          <p class="form-hint">Provide your Gemini API key to unlock real-time high-fidelity resume tailoring. Left empty, the system runs on a smart keyword-injected heuristic parser (Demo Mode).</p>
+          <label class="form-label" for="settings-api-key">Optional Personal Gemini API Key (Session Only)</label>
+          <input type="password" id="settings-api-key" class="input-text font-mono" placeholder="AIzaSy... (leave blank to use server key)">
+          <p class="form-hint">When GEMINI_API_KEY is configured on the server, all AI tailoring runs securely server-side. Any key entered here is kept in memory for this tab only and never saved in browser storage.</p>
         </div>
 
         <div class="form-group">
@@ -356,7 +361,7 @@
         <div class="form-group">
           <label class="form-label">Target Jobsites / Career Portals</label>
           <div class="jobsite-input-row" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
-            <input type="url" id="settings-jobsite-url" class="input-text flex-1" placeholder="e.g. https://careers.google.com" style="font-size: 0.82rem;">
+            <input type="url" id="settings-jobsite-url" class="input-text flex-1" placeholder="e.g. https://boards.greenhouse.io/stripe" style="font-size: 0.82rem;">
             <button type="button" id="btn-add-jobsite" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Add</button>
           </div>
           <div id="settings-jobsites-list" class="jobsites-list-container" style="max-height: 100px; overflow-y: auto; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.4rem 0.6rem; display: flex; flex-direction: column; gap: 0.4rem;">

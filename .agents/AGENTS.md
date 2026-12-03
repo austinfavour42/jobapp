@@ -1,20 +1,17 @@
-# AutoApply AI - Project Rules & Guidelines
+# AutoApply AI — Workspace Rules & Architecture
 
-This directory contains the rules and behavioral constraints for the **AutoApply AI** workspace. Any AI agent collaborating on this project should adhere to the following specifications:
-
-## 1. Execution Environment
-- **Local Dev Server**: Bypasses missing Node/Python environments by running a native PowerShell HTTP listener ([server.ps1](file:///C:/Users/HOME/.gemini/antigravity/scratch/job-tailor-applicator/server.ps1)) on port 3000. Bypasses execution restrictions using `-ExecutionPolicy Bypass`.
-- **Client-Side Libraries**: Avoid npm dependencies. Use bundled or locally loaded assets like Mammoth.js and PDF.js for parsing files.
+## 1. Project Overview
+AutoApply AI v2.0 is a production-ready full-stack web application hosted on Railway with PostgreSQL persistence, real live remote job feeds (Remotive, Arbeitnow, Greenhouse, Lever), server-side Gemini 2.5 Flash resume tailoring, real multi-page PDF export, and Resend transactional email delivery.
 
 ## 2. Core Functional Requirements
-- **Scraper Playback Controls**: The background monitor starts in `stopped` status on load and requires manual activation. The header Play/Pause/Stop controllers toggle state and audio feedback.
-- **Target Title Filter**: Matches must align with target titles in the Resume Manager. Matches both exact substrings and **closely related jobs** using semantic token-synonym expansions. Unmatched roles are skipped in logs.
-- **Active Cache (Max 5)**: Store up to 5 tailored resumes. Evict the oldest on overflow, and delete the resume from the cache immediately upon application success.
-- **Email Receipts**: Dispatch background receipt emails on application completion using the email in settings (defaulting to the signed-in user's email), with an opt-in button for manual mail composition.
-- **24-Hour Reset Cycle**: Clear active cache, applied history, and metrics when 24 hours have elapsed.
-- **User Authentication**: Restricts dashboard access using a glassmorphic Auth overlay. Users must register with Email, Password, and Phone. Verification is completed by generating a 6-digit code. To send the code directly to the signup email address securely in the background without popping up windows or tabs, the application submits a POST request to the FormSubmit API. Real-time local fail-safes (UI helper, console logs, browser notifications) are provided. Persist users and sessions in local storage. Include a Log Out function.
+- **PostgreSQL Backend (`lib/db.js`, `server.js`)**: All user accounts, hashed sessions, profiles, settings, 5-resume cache, and application history persist in Railway PostgreSQL (`DATABASE_URL`), with automatic idempotent schema setup.
+- **Secure Authentication (`lib/auth.js`)**: Uses Node `crypto.scrypt` password hashing, CSPRNG 6-digit OTPs hashed with SHA-256 (10-minute expiry, 5-attempt cap), and `HttpOnly` `SameSite=Lax` session cookies. No credentials or API keys are stored in `localStorage`.
+- **Transactional Emails (`lib/email.js`)**: Sends real HTML + plain-text OTP verification codes and application receipts via Resend (`RESEND_API_KEY`, `EMAIL_FROM`).
+- **Server-Side AI Tailoring (`lib/gemini.js`)**: Proxies `gemini-2.5-flash` via server-side `GEMINI_API_KEY` (with heuristic fallback), updating the user's 5-item FIFO cache in Postgres.
+- **Live Remote Job Feeds (`lib/jobs.js`)**: Aggregates live remote postings from Remotive, Arbeitnow, and custom Greenhouse/Lever company boards configured in user settings.
+- **Target Title Filter**: Matches both exact substrings and closely related titles using semantic token-synonym expansions.
+- **Real PDF Export & 24-Hour Reset**: Generates standards-compliant multi-page PDF 1.4 resumes client-side (`buildResumePDFBlob`) and supports the 24-hour reset cycle via `/api/me/reset-24h`.
 
 ## 3. Tech Stack & Styling
-- Pure HTML, CSS (no TailwindCSS), and Vanilla JavaScript.
-- Maintain Obsidian-themed dark mode glassmorphic grids, custom scrollbars, and keyframed flickering pulse status indicators.
-- **Theme Toggle Mode**: Supports toggling between Dark Mode and Light Mode using variable values defined in styles.css under `:root` and `body.light-theme` with custom radial gradients. Persist the selection dynamically in local storage.
+- Frontend: Pure HTML, CSS (no TailwindCSS), Vanilla JavaScript, Obsidian dark/light glassmorphic UI.
+- Backend: Node.js built-in `http` + `crypto` + `pg` (`PostgreSQL`).
